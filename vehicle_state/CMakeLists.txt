@@ -1,0 +1,47 @@
+cmake_minimum_required(VERSION 3.8)
+project(vehicle_state)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+# find dependencies
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(can_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(vehicle_state_msgs REQUIRED)
+set(dependent_packages rclcpp std_msgs vehicle_state_msgs can_msgs)
+
+# Add the can_parser lib
+include_directories("include/vehicle_state")
+add_library(can_parser_lib STATIC src/vehicle_state.cc)
+ament_target_dependencies(can_parser_lib ${dependent_packages})
+
+# Add all dependencies to the exec
+add_executable(vehicle_state_node src/can_parser.cc)
+ament_target_dependencies(vehicle_state_node ${dependent_packages})
+target_link_libraries(vehicle_state_node can_parser_lib)
+
+# Install exec
+install(TARGETS vehicle_state_node DESTINATION lib/${PROJECT_NAME})
+
+# Install launch files
+install(DIRECTORY
+  launch
+  DESTINATION share/${PROJECT_NAME}/
+)
+
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  # the following line skips the linter which checks for copyrights
+  # comment the line when a copyright and license is added to all source files
+  set(ament_cmake_copyright_FOUND TRUE)
+  # the following line skips cpplint (only works in a git repo)
+  # comment the line when this package is in a git repo and when
+  # a copyright and license is added to all source files
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
+
+ament_package()
