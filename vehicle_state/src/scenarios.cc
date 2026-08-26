@@ -70,4 +70,5 @@ void zeroScenario(int, std::vector<can_msgs::msg::Frame>& output) {
 std::map<std::string, Scenario> g_Scenarios = {
     {"ramp", rampScenario},
     {"empty", emptyScenario},
+    {"zero", zeroScenario},
 };
