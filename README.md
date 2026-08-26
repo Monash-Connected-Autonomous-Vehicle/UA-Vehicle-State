@@ -52,7 +52,7 @@ colcon test-result --verbose
 ```
 
 ### Defining a new test
-See `vehicle_state/teststest_can_decode.cc` for a reference of how to define tests
+See `vehicle_state/test/test_can_decode.cc` for a reference of how to define tests
 
 Write new tests in `vehicle_state/test/`
 
