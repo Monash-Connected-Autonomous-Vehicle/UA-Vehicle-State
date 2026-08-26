@@ -52,7 +52,12 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 
   find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(test_can_decode test/test_can_decode.cpp SKIP_LINKING_MAIN_LIBRARIES)
+  # Own DDS domain, so anything else publishing /from_can_bus on this machine
+  # cannot reach the test.
+  ament_add_gtest(test_can_decode test/test_can_decode.cc
+    SKIP_LINKING_MAIN_LIBRARIES
+    ENV ROS_DOMAIN_ID=97 ROS_LOCALHOST_ONLY=1
+  )
   ament_target_dependencies(test_can_decode ${dependent_packages})
   target_link_libraries(test_can_decode can_parser_lib)
 endif()
