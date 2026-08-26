@@ -42,6 +42,11 @@ if(BUILD_TESTING)
   # a copyright and license is added to all source files
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
+
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_can_decode test/test_can_decode.cpp SKIP_LINKING_MAIN_LIBRARIES)
+  ament_target_dependencies(test_can_decode ${dependent_packages})
+  target_link_libraries(test_can_decode can_parser_lib)
 endif()
 
 ament_package()
