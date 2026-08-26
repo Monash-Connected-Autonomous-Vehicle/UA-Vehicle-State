@@ -6,10 +6,13 @@
 #include "vehicle_state_msgs/msg/vehiclestate.hpp"
 
 // Constants
-#define KPH_TO_MPS (0.277778)
-// MCAV note: not sure why the speeds are scaled by 1/100. This is also missing the scaling factor of 0.5 present in CAN definition.
-// the speed resolution should be 0.5 
-#define SPEED_RESOLUTION 0.5 // this handles the signal resolution
+namespace HelperConstants {
+    inline constexpr double KPH_TO_MPS = 0.277778;
+
+    // MCAV note: not sure why the speeds are scaled by 1/100. This is also missing the scaling factor of 0.5 present in CAN definition.
+    // the speed resolution should be 0.5 
+    inline constexpr double SPEED_RESOLUTION = 0.5; // this handles the signal resolution
+} // namespace
 
 // CAN ID
 enum SD_CAN_ID {
@@ -33,10 +36,10 @@ void inline parseSpeed(const can_msgs::msg::Frame& frame, vehicle_state_msgs::ms
 
     // To support older versions of XCU firmware which do not output high resolution speed. If high resolution speed == 0 (either standstill or does not exist) use low resolution speed.
     if(CurrentVelocity16bit == 0){
-        vehicle_states.speed_actual = (CurrentVelocity8bit*SPEED_RESOLUTION)*KPH_TO_MPS;
+        vehicle_states.speed_actual = (CurrentVelocity8bit * HelperConstants::SPEED_RESOLUTION) * HelperConstants::KPH_TO_MPS;
     }
     else{
-        vehicle_states.speed_actual = (CurrentVelocity16bit*KPH_TO_MPS);
+        vehicle_states.speed_actual = (CurrentVelocity16bit * HelperConstants::KPH_TO_MPS);
     }
 }
 
