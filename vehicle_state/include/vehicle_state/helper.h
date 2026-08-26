@@ -12,8 +12,10 @@
 #define SPEED_RESOLUTION 0.5 // this handles the signal resolution
 
 // CAN ID
-#define StreetDrone_Control_1 0x100
-#define StreetDrone_Data_1 0x102
+enum SD_CAN_ID {
+    StreetDrone_Control_1 = 0x100,
+    StreetDrone_Data_1 = 0x102,
+};
 
 void inline parseSpeed(const can_msgs::msg::Frame& frame, vehicle_state_msgs::msg::Vehiclestate& vehicle_states)
 {

@@ -28,7 +28,7 @@ void CanParser::ReceivedCANRxCallback(const std::shared_ptr<can_msgs::msg::Frame
     // Refer to the user manual
     RCLCPP_DEBUG_STREAM(this->get_logger(), "Frame ID: " << std::hex << frame.id);
     switch (frame.id) {
-        case StreetDrone_Control_1:
+        case SD_CAN_ID::StreetDrone_Control_1:
             this->vehicle_states_.steer_request_max = frame.data[2];
             this->vehicle_states_.steer_request_min = frame.data[3];
             this->vehicle_states_.torque_request_max = frame.data[4];
@@ -43,7 +43,7 @@ void CanParser::ReceivedCANRxCallback(const std::shared_ptr<can_msgs::msg::Frame
             this->vehicle_states_.torque_automation_saturated = frame.data[7] & 0x40;
             break;
 
-        case StreetDrone_Data_1:
+        case SD_CAN_ID::StreetDrone_Data_1:
             parseSpeed(frame, this->vehicle_states_);
             this->vehicle_states_.steer_setpoint = frame.data[1];
             this->vehicle_states_.torque_setpoint = frame.data[3];
