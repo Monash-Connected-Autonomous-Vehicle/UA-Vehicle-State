@@ -27,8 +27,12 @@ add_executable(vehicle_state_node src/vehicle_state.cc)
 ament_target_dependencies(vehicle_state_node ${dependent_packages})
 target_link_libraries(vehicle_state_node can_parser_lib)
 
+add_executable(can_spoofer_node src/can_spoofer_node.cc)
+ament_target_dependencies(can_spoofer_node ${dependent_packages})
+target_link_libraries(can_spoofer_node can_parser_lib)
+
 # Install exec
-install(TARGETS vehicle_state_node DESTINATION lib/${PROJECT_NAME})
+install(TARGETS vehicle_state_node can_spoofer_node DESTINATION lib/${PROJECT_NAME})
 
 # Install launch files
 install(DIRECTORY
@@ -54,3 +58,4 @@ if(BUILD_TESTING)
 endif()
 
 ament_package()
+
