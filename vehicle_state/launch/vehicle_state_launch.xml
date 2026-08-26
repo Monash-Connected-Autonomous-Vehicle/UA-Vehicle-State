@@ -1,5 +1,6 @@
 <launch>
-  <node pkg="vehicle_state" exec="vehicle_state_node" name="vehicle_state_node" output = "screen">
+  <node pkg="vehicle_state" exec="vehicle_state_node" name="vehicle_state_node" output = "screen" 
+        args="--ros-args --log-level INFO --log-level rcl:=INFO">
   </node>
 
   <include file="$(find-pkg-share ros2_socketcan)/launch/socket_can_bridge.launch.xml"/>
