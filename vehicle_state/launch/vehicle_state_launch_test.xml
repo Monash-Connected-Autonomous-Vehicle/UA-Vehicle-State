@@ -1,0 +1,48 @@
+<launch>
+  <!--
+    Test harness for vehicle_state.
+
+    Default (use_can_bridge:=false) runs the spoofer, which publishes
+    can_msgs/Frame straight onto from_can_bus. That path touches no kernel CAN
+    at all, so it needs neither the vcan module nor a real adapter.
+
+      ros2 launch vehicle_state vehicle_state_launch_test.xml
+      ros2 launch vehicle_state vehicle_state_launch_test.xml scenario:=ramp
+
+    With use_can_bridge:=true the spoofer is replaced by the real
+    ros2_socketcan bridge on a (virtual) CAN interface, and frames are injected
+    externally with cansend/canplayer. This needs vcan loaded:
+
+      sudo modprobe vcan
+      sudo ip link add dev vcan0 type vcan && sudo ip link set up vcan0
+      ros2 launch vehicle_state vehicle_state_launch_test.xml use_can_bridge:=true
+  -->
+
+  <arg name="scenario" default="ramp"
+       description="Key into g_Scenarios selecting which frames the spoofer emits."/>
+  <arg name="interval_ms" default="5"
+       description="Spoofer emission period. 5ms matches the 200Hz the vehicle runs at."/>
+  <arg name="use_can_bridge" default="false"
+       description="Swap the spoofer for the real SocketCAN bridge."/>
+  <arg name="interface" default="vcan0"
+       description="CAN interface for the bridge. Only used when use_can_bridge is true."/>
+  <arg name="log_level" default="INFO"/>
+
+  <!-- The node under test, identical to the production launch. -->
+  <node pkg="vehicle_state" exec="vehicle_state_node" name="vehicle_state_node" output="screen"
+        args="--ros-args --log-level $(var log_level) --log-level rcl:=INFO"/>
+
+  <!-- Synthetic frames straight onto the topic; no kernel CAN involved. -->
+  <node pkg="vehicle_state" exec="can_spoofer_node" name="can_spoofer" output="screen"
+        unless="$(var use_can_bridge)">
+    <param name="scenario" value="$(var scenario)"/>
+    <param name="interval_ms" value="$(var interval_ms)"/>
+  </node>
+
+  <!-- Full stack: real bridge, frames injected externally with cansend/canplayer. -->
+  <include file="$(find-pkg-share ros2_socketcan)/launch/socket_can_bridge.launch.xml"
+           if="$(var use_can_bridge)">
+    <arg name="interface" value="$(var interface)"/>
+  </include>
+
+</launch>

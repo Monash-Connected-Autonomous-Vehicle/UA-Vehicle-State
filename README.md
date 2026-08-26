@@ -34,5 +34,43 @@ You can launch this package simply by:
 ros2 launch vehicle_state vehicle_state_launch.xml
 ```
 
+## Testing without hardware
+`CanSpoofer` publishes synthetic CAN frames onto `from_can_bus`, so the parser can be run with no PCAN-USB and no CAN interface:
+```bash
+ros2 launch vehicle_state vehicle_state_launch_test.xml
+```
+Select which frames it emits with `scenario:=`. Valid names are the keys of the `g_Scenarios` map in `vehicle_state/src/scenarios.cc`. add a new one by writing a `Scenario` function there and registering it in that map. Frame IDs are logged at DEBUG:
+```bash
+ros2 launch vehicle_state vehicle_state_launch_test.xml scenario:=<name> log_level:=DEBUG
+```
+
+## Testing 
+This repository uses gtest:
+```bash
+colcon test --packages-select vehicle_state
+colcon test-result --verbose
+```
+
+### Defining a new test
+See `vehicle_state/test/test_can_decode.cc` for a reference of how to define tests
+
+Write new tests in `vehicle_state/test/`
+
+Add test to CMakeLists:
+
+```cmake
+if(BUILD_TESTING)
+    ...
+  ament_add_gtest(YOUR_TEST_NAME test/YOUR_TEST_NAME.cc
+    SKIP_LINKING_MAIN_LIBRARIES
+    ENV ROS_DOMAIN_ID=97 ROS_LOCALHOST_ONLY=1
+  )
+  ament_target_dependencies(YOUR_TEST_NAME ${dependent_packages})
+  target_link_libraries(YOUR_TEST_NAME can_parser_lib)
+  ...
+endif()
+
+```
+
 ## User Manual for Twizy
 To understand how the data is being parsed from the CAN, please refer to the [user manual](https://drive.google.com/file/d/1ZH0S-cUlW9QqL8Wt5bckoYfSXYeaQ8oM/view) for Twizy under the Appendix A (page 18). 

@@ -3,5 +3,8 @@
         args="--ros-args --log-level INFO --log-level rcl:=INFO">
   </node>
 
-  <include file="$(find-pkg-share ros2_socketcan)/launch/socket_can_bridge.launch.xml"/>
+  <arg name="interface" default="can0"/>
+  <include file="$(find-pkg-share ros2_socketcan)/launch/socket_can_bridge.launch.xml">
+      <arg name="interface" value="$(var interface)"/>
+  </include>
 </launch>
