@@ -1,8 +1,7 @@
 #include "can_spoofer.h"
 
 CanSpoofer::CanSpoofer(Scenario scenario, std::chrono::milliseconds interval) : Node("CanSpoofer"), m_scenario(scenario) {
-
-    // Set up a publisher that publishes every "interval" seconds to "from_can_bus"
+    // Set up a publisher that publishes every "interval" milliseconds to "from_can_bus"
     this->can_pub_ = this->create_publisher<can_msgs::msg::Frame>(
         "from_can_bus",
         100
