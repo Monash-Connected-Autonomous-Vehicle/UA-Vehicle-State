@@ -26,7 +26,7 @@ void CanParser::ReceivedCANRxCallback(const std::shared_ptr<can_msgs::msg::Frame
     // Check which kind of frame we have received and update data accordingly
 
     // Refer to the user manual
-    RCLCPP_DEBUG_STREAM(this->get_logger(), "Frame ID: " << frame.id);
+    RCLCPP_DEBUG_STREAM(this->get_logger(), "Frame ID: " << std::hex << frame.id);
     switch (frame.id) {
         case StreetDrone_Control_1:
             this->vehicle_states_.steer_request_max = frame.data[2];
