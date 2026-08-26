@@ -9,7 +9,7 @@
 #define KPH_TO_MPS (0.277778)
 // MCAV note: not sure why the speeds are scaled by 1/100. This is also missing the scaling factor of 0.5 present in CAN definition.
 // the speed resolution should be 0.5 
-#define SPEED_RESOLUTION 0.01 // this handles the signal resolution
+#define SPEED_RESOLUTION 0.5 // this handles the signal resolution
 
 // CAN ID
 #define StreetDrone_Control_1 0x100
