@@ -47,7 +47,7 @@ TEST(ParseSpeed, PrefersHighResolutionWhenNonZero)
     Vehiclestate state;
     parseSpeed(frame, state);
 
-    EXPECT_NEAR(state.speed_actual, 30.0 * KPH_TO_MPS, 1e-9);
+    EXPECT_NEAR(state.speed_actual, 30.0 * HelperConstants::KPH_TO_MPS, 1e-9);
 }
 
 TEST(ParseSpeed, FallsBackToLowResolutionWhenHighResolutionIsZero)
@@ -60,7 +60,7 @@ TEST(ParseSpeed, FallsBackToLowResolutionWhenHighResolutionIsZero)
     Vehiclestate state;
     parseSpeed(frame, state);
 
-    EXPECT_NEAR(state.speed_actual, 60.0 * SPEED_RESOLUTION * KPH_TO_MPS, 1e-9);
+    EXPECT_NEAR(state.speed_actual, 60.0 * HelperConstants::SPEED_RESOLUTION * HelperConstants::KPH_TO_MPS, 1e-9);
 }
 
 TEST(ParseSpeed, CombinesHighResolutionBytesBigEndian)
@@ -72,7 +72,7 @@ TEST(ParseSpeed, CombinesHighResolutionBytesBigEndian)
     Vehiclestate state;
     parseSpeed(frame, state);
 
-    EXPECT_NEAR(state.speed_actual, 300.0 * KPH_TO_MPS, 1e-9);
+    EXPECT_NEAR(state.speed_actual, 300.0 * HelperConstants::KPH_TO_MPS, 1e-9);
 }
 
 TEST(ParseSpeed, StandstillDecodesToZero)
@@ -221,7 +221,7 @@ TEST_F(CanParserNodeTest, Data1DecodesActuals)
     EXPECT_EQ(last_state_.torque_setpoint, 80);
     EXPECT_EQ(last_state_.pedal_actual, 65);
     EXPECT_EQ(last_state_.brake_actual, 20);
-    EXPECT_NEAR(last_state_.speed_actual, 25.0 * KPH_TO_MPS, 1e-6);
+    EXPECT_NEAR(last_state_.speed_actual, 25.0 * HelperConstants::KPH_TO_MPS, 1e-6);
 }
 
 TEST_F(CanParserNodeTest, UnhandledIdLeavesStateUntouched)
@@ -238,7 +238,7 @@ TEST_F(CanParserNodeTest, UnhandledIdLeavesStateUntouched)
     ASSERT_TRUE(publishAndSettle(unhandled));
 
     EXPECT_EQ(last_state_.steer_setpoint, 55);
-    EXPECT_NEAR(last_state_.speed_actual, 10.0 * KPH_TO_MPS, 1e-6);
+    EXPECT_NEAR(last_state_.speed_actual, 10.0 * HelperConstants::KPH_TO_MPS, 1e-6);
 }
 
 TEST_F(CanParserNodeTest, ControlAndDataFramesPopulateDisjointFields)
@@ -258,7 +258,7 @@ TEST_F(CanParserNodeTest, ControlAndDataFramesPopulateDisjointFields)
     EXPECT_TRUE(last_state_.steer_automation_available);
     EXPECT_TRUE(last_state_.torque_automation_available);
     EXPECT_EQ(last_state_.torque_setpoint, -30);
-    EXPECT_NEAR(last_state_.speed_actual, 40.0 * KPH_TO_MPS, 1e-6);
+    EXPECT_NEAR(last_state_.speed_actual, 40.0 * HelperConstants::KPH_TO_MPS, 1e-6);
 }
 
 int main(int argc, char ** argv)

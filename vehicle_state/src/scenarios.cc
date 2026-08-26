@@ -45,7 +45,7 @@ void rampScenario(int tick, std::vector<can_msgs::msg::Frame>& can_output) {
     can_msgs::msg::Frame data = makeFrame(StreetDrone_Data_1);
     const long high_res = std::lround(speed_kph);
     data.data[0] = static_cast<uint8_t>(
-        std::min(255L, std::lround(speed_kph / SPEED_RESOLUTION)));
+        std::min(255L, std::lround(speed_kph / HelperConstants::SPEED_RESOLUTION)));
     data.data[1] = asCanByte(steer);
     data.data[3] = asCanByte(torque);
     data.data[4] = asCanByte(std::max(0.0, torque));
