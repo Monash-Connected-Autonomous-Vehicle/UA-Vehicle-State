@@ -1,10 +1,14 @@
 <launch>
-  <node pkg="vehicle_state" exec="vehicle_state_node" name="vehicle_state_node" output = "screen" 
-        args="--ros-args --log-level INFO --log-level rcl:=INFO">
-  </node>
+    <arg name="interface" default="can0"/>
+    <arg name="use_can_interface" default="true"/>
 
-  <arg name="interface" default="can0"/>
-  <include file="$(find-pkg-share ros2_socketcan)/launch/socket_can_bridge.launch.xml">
-      <arg name="interface" value="$(var interface)"/>
-  </include>
+    <node pkg="vehicle_state" exec="vehicle_state_node" name="vehicle_state_node" output = "screen" 
+        args="--ros-args --log-level INFO --log-level rcl:=INFO">
+    </node>
+    
+    <group if="$(var use_can_interface)">
+        <include file="$(find-pkg-share ros2_socketcan)/launch/socket_can_bridge.launch.xml">
+            <arg name="interface" value="$(var interface)"/>
+        </include>
+    </group>
 </launch>
